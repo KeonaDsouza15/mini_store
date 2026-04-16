@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>TECHSTORE | Elevate Your Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main id="home-section">
+        <section class="hero">
+            <h1>ELEVATE YOUR<br><span class="blue-glow">TECH GAME</span></h1>
+            <p>Discover premium technology that transforms your digital experience.</p>
+        </section>
+
+        <div class="product-grid">
+            <div class="product-card" data-name="Wireless Headphones" data-desc="Premium wireless headphones with noise cancellation and superior sound quality." data-price="999" data-img="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Wireless Headphones', 'Premium wireless headphones with noise cancellation and superior sound quality.', 999, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80" alt="Wireless Headphones">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Wireless Headphones</h3>
+                    <p class="price">₹999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Wireless Headphones', 999, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Gaming Smartphone" data-desc="Latest gaming smartphone with advanced camera and fast performance." data-price="15999" data-img="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Gaming Smartphone', 'Latest gaming smartphone with advanced camera and fast performance.', 15999, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="Gaming Smartphone">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Gaming Smartphone</h3>
+                    <p class="price">₹15,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Gaming Smartphone', 15999, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Gaming Laptop" data-desc="High-performance gaming laptop for immersive gaming and productivity." data-price="45999" data-img="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Gaming Laptop', 'High-performance gaming laptop for immersive gaming and productivity.', 45999, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Gaming Laptop">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Gaming Laptop</h3>
+                    <p class="price">₹45,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Gaming Laptop', 45999, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Tablet Pro" data-desc="Versatile tablet for work and entertainment with stylus support." data-price="12999" data-img="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Tablet Pro', 'Versatile tablet for work and entertainment with stylus support.', 12999, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80" alt="Tablet Pro">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Tablet Pro</h3>
+                    <p class="price">₹12,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Tablet Pro', 12999, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Smart Watch" data-desc="Feature-rich smartwatch with health tracking and notifications." data-price="7999" data-img="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Smart Watch', 'Feature-rich smartwatch with health tracking and notifications.', 7999, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Smart Watch">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Smart Watch</h3>
+                    <p class="price">₹7,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Smart Watch', 7999, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Bluetooth Speaker" data-desc="Portable Bluetooth speaker with excellent sound quality." data-price="2999" data-img="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Bluetooth Speaker', 'Portable Bluetooth speaker with excellent sound quality.', 2999, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80" alt="Bluetooth Speaker">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Bluetooth Speaker</h3>
+                    <p class="price">₹2,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Bluetooth Speaker', 2999, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Wireless Mouse" data-desc="Ergonomic wireless mouse for comfortable computing." data-price="1499" data-img="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Wireless Mouse', 'Ergonomic wireless mouse for comfortable computing.', 1499, 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" alt="Wireless Mouse">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Wireless Mouse</h3>
+                    <p class="price">₹1,499</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Wireless Mouse', 1499, 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-name="Mechanical Keyboard" data-desc="RGB mechanical keyboard for gaming and typing." data-price="5999" data-img="https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80" onclick="showProductDetail('Mechanical Keyboard', 'RGB mechanical keyboard for gaming and typing.', 5999, 'https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80')">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80" alt="Mechanical Keyboard">
+                </div>
+                <div class="card-body">
+                    <span class="premium-tag">✦ PREMIUM</span>
+                    <h3>Mechanical Keyboard</h3>
+                    <p class="price">₹5,999</p>
+                    <button type="button" class="add-btn" onclick="event.stopPropagation(); return addToCartClick(event || window.event, 'Mechanical Keyboard', 5999, 'https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80');">+ Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast">
+        <div class="toast-body">
+            <div class="toast-icon">✓</div>
+            <div class="toast-text">
+                <strong>Added to Cart!</strong>
+                <span id="toast-product-name">Product added.</span>
+            </div>
+        </div>
+        <div class="toast-actions">
+            <button class="toast-button" onclick="hideToast()">Continue Shopping</button>
+            <button class="toast-button toast-primary" onclick="window.location.href='cart.html'">View Cart</button>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal" onclick="closeProductModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeProductModal()">&times;</button>
+            <div id="product-detail-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Payment - TECHSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <div class="page-grid">
+                <section class="page-panel">
+                    <h1>Payment Method</h1>
+                    <p class="section-note">Choose a payment option and complete the checkout flow.</p>
+                    <div id="payment-error" class="form-error"></div>
+                    <div class="payment-card" data-method="COD" onclick="selectPayment('COD')">
+                        <label>
+                            <input type="radio" name="paymentMethod" value="COD">
+                            <strong>Cash on Delivery (COD)</strong>
+                        </label>
+                        <p>Pay when your order is delivered to your doorstep.</p>
+                    </div>
+                    <div id="cod-message" class="form-error" style="display:none;"></div>
+                    <div class="payment-card" data-method="Card" onclick="selectPayment('Card')">
+                        <label>
+                            <input type="radio" name="paymentMethod" value="Card">
+                            <strong>Credit / Debit Card</strong>
+                        </label>
+                        <p>Pay securely using your credit or debit card.</p>
+                    </div>
+                    <div id="card-options" class="payment-extra" style="display:none;">
+                        <h4>Select card type</h4>
+                        <label class="payment-card" onclick="selectCardType('Visa')">
+                            <input type="radio" name="cardType" value="Visa">
+                            Visa
+                        </label>
+                        <label class="payment-card" onclick="selectCardType('MasterCard')">
+                            <input type="radio" name="cardType" value="MasterCard">
+                            MasterCard
+                        </label>
+                        <label class="payment-card" onclick="selectCardType('Amex')">
+                            <input type="radio" name="cardType" value="Amex">
+                            American Express
+                        </label>
+                    </div>
+                    <div class="payment-card" data-method="UPI" onclick="selectPayment('UPI')">
+                        <label>
+                            <input type="radio" name="paymentMethod" value="UPI">
+                            <strong>UPI</strong>
+                        </label>
+                        <p>Pay using your preferred UPI app or bank.</p>
+                    </div>
+                    <div id="upi-options" class="payment-extra" style="display:none;">
+                        <h4>Select bank or app</h4>
+                        <label class="payment-card" onclick="selectUPIProvider('Google Pay')">
+                            <input type="radio" name="upiProvider" value="Google Pay">
+                            Google Pay
+                        </label>
+                        <label class="payment-card" onclick="selectUPIProvider('PhonePe')">
+                            <input type="radio" name="upiProvider" value="PhonePe">
+                            PhonePe
+                        </label>
+                        <label class="payment-card" onclick="selectUPIProvider('Paytm')">
+                            <input type="radio" name="upiProvider" value="Paytm">
+                            Paytm
+                        </label>
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="secondary-btn" onclick="window.location.href='checkout-details.html'">Back</button>
+                        <button type="button" class="checkout-btn" onclick="savePayment()">Next</button>
+                    </div>
+                </section>
+                <aside class="summary-panel">
+                    <div class="summary-card">
+                        <h3>Order Details</h3>
+                        <div id="summary-items"></div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong id="summary-total">₹0</strong>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const details = JSON.parse(localStorage.getItem('checkoutDetails')) || null;
+        const savedPayment = JSON.parse(localStorage.getItem('checkoutPayment')) || {};
+        const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+        const isCodAllowed = total <= 5000;
+
+        function updateCartCount() {
+            document.querySelectorAll('#cart-count').forEach(el => {
+                el.innerText = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+            });
+        }
+
+        function renderSummary() {
+            const summaryItems = document.getElementById('summary-items');
+            const summaryTotal = document.getElementById('summary-total');
+            const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+            if (!cart.length) {
+                summaryItems.innerHTML = '<div class="cart-empty"><strong>Your cart is empty.</strong><p>Add items from the store to continue.</p></div>';
+            } else {
+                summaryItems.innerHTML = cart.map(item => `
+                    <div class="summary-row">
+                        <span>${item.name} x${item.quantity}</span>
+                        <strong>₹${item.price * item.quantity}</strong>
+                    </div>
+                `).join('');
+            }
+            if (summaryTotal) summaryTotal.innerText = `₹${total}`;
+        }
+
+        function showError(message) {
+            const error = document.getElementById('payment-error');
+            if (error) error.innerText = message;
+        }
+
+        function clearError() {
+            const error = document.getElementById('payment-error');
+            if (error) error.innerText = '';
+        }
+
+        function setActiveCards() {
+            document.querySelectorAll('.payment-card').forEach(card => {
+                const input = card.querySelector('input[type="radio"]');
+                if (!input) return;
+                card.classList.toggle('active', input.checked);
+            });
+        }
+
+        function onPaymentMethodChange() {
+            const selected = document.querySelector('input[name="paymentMethod"]:checked');
+            const cardOptions = document.getElementById('card-options');
+            const upiOptions = document.getElementById('upi-options');
+            if (!selected) {
+                cardOptions.style.display = 'none';
+                upiOptions.style.display = 'none';
+                return;
+            }
+            cardOptions.style.display = selected.value === 'Card' ? 'block' : 'none';
+            upiOptions.style.display = selected.value === 'UPI' ? 'block' : 'none';
+            setActiveCards();
+        }
+
+        function restorePayment() {
+            if (savedPayment.method) {
+                const methodInput = document.querySelector(`input[name="paymentMethod"][value="${savedPayment.method}"]`);
+                if (methodInput) methodInput.checked = true;
+            }
+            if (savedPayment.type) {
+                const cardInput = document.querySelector(`input[name="cardType"][value="${savedPayment.type}"]`);
+                if (cardInput) cardInput.checked = true;
+            }
+            if (savedPayment.upi) {
+                const upiInput = document.querySelector(`input[name="upiProvider"][value="${savedPayment.upi}"]`);
+                if (upiInput) upiInput.checked = true;
+            }
+            onPaymentMethodChange();
+        }
+
+        function selectPayment(method) {
+            document.querySelector(`input[name="paymentMethod"][value="${method}"]`).checked = true;
+            onPaymentMethodChange();
+        }
+
+        function selectCardType(type) {
+            document.querySelector(`input[name="cardType"][value="${type}"]`).checked = true;
+            setActiveCards();
+        }
+
+        function selectUPIProvider(provider) {
+            document.querySelector(`input[name="upiProvider"][value="${provider}"]`).checked = true;
+            setActiveCards();
+        }
+
+        function savePayment() {
+            clearError();
+            const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
+            if (!selectedMethod) {
+                showError('Please select a payment method.');
+                return;
+            }
+            const method = selectedMethod.value;
+            if (method === 'COD' && !isCodAllowed) {
+                showError('Cash on Delivery is not available for orders above ₹5000.');
+                return;
+            }
+            let paymentData = { method };
+            if (method === 'Card') {
+                const cardType = document.querySelector('input[name="cardType"]:checked');
+                if (!cardType) {
+                    showError('Please select a card type.');
+                    return;
+                }
+                paymentData.type = cardType.value;
+            } else if (method === 'UPI') {
+                const upiProvider = document.querySelector('input[name="upiProvider"]:checked');
+                if (!upiProvider) {
+                    showError('Please select a UPI provider.');
+                    return;
+                }
+                paymentData.upi = upiProvider.value;
+            }
+            localStorage.setItem('checkoutPayment', JSON.stringify(paymentData));
+            window.location.href = 'confirmation.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!cart.length) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            if (!details || !details.name) {
+                window.location.href = 'checkout-details.html';
+                return;
+            }
+            updateCartCount();
+            renderSummary();
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+                input.addEventListener('change', onPaymentMethodChange);
+            });
+            restorePayment();
+
+            // Handle COD availability
+            const codCard = document.querySelector('.payment-card[data-method="COD"]');
+            const codMessage = document.getElementById('cod-message');
+            if (!isCodAllowed) {
+                codCard.classList.add('disabled');
+                codCard.onclick = null;
+                codCard.style.pointerEvents = 'none';
+                codMessage.textContent = 'Cash on Delivery is not available for orders above ₹5000. Please select another payment method.';
+                codMessage.style.display = 'block';
+            } else {
+                codCard.classList.remove('disabled');
+                codCard.onclick = () => selectPayment('COD');
+                codCard.style.pointerEvents = 'auto';
+                codMessage.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

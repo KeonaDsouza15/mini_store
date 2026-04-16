@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Checkout - TECHSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Order Summary Section -->
+                <div class="order-summary">
+                    <h2><i class="fas fa-shopping-bag"></i> Order Summary</h2>
+                    <div class="summary-items" id="checkout-items">
+                        <!-- Items will be populated by JavaScript -->
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-total">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping</span>
+                            <span id="checkout-shipping">₹0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Total</span>
+                            <span id="checkout-total">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Options Section -->
+                <div class="payment-section">
+                    <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+                    
+                    <!-- Online Payment Option -->
+                    <div class="payment-option" data-method="online">
+                        <div class="option-header">
+                            <div class="option-info">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <h3>Online Payment</h3>
+                                    <p>Pay securely online with your credit/debit card or net banking</p>
+                                </div>
+                            </div>
+                            <input type="radio" name="payment-method" value="online" checked>
+                        </div>
+                        <div class="payment-details" id="online-details">
+                            <div class="payment-methods">
+                                <div class="method-card">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <span>Visa</span>
+                                </div>
+                                <div class="method-card">
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <span>MasterCard</span>
+                                </div>
+                                <div class="method-card">
+                                    <i class="fab fa-cc-amex"></i>
+                                    <span>American Express</span>
+                                </div>
+                                <div class="method-card">
+                                    <i class="fas fa-university"></i>
+                                    <span>Net Banking</span>
+                                </div>
+                            </div>
+                            <div class="payment-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="card-number">Card Number</label>
+                                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="card-name">Card Holder Name</label>
+                                        <input type="text" id="card-name" placeholder="John Doe">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry-date">Expiry Date</label>
+                                        <input type="text" id="expiry-date" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Payment Option -->
+                    <div class="payment-option" data-method="upi">
+                        <div class="option-header">
+                            <div class="option-info">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>
+                                    <h3>UPI Payment</h3>
+                                    <p>Pay instantly using your UPI app (PhonePe, Google Pay, Paytm)</p>
+                                </div>
+                            </div>
+                            <input type="radio" name="payment-method" value="upi">
+                        </div>
+                        <div class="payment-details" id="upi-details" style="display: none;">
+                            <div class="upi-info">
+                                <div class="qr-section">
+                                    <div class="qr-code">
+                                        <i class="fas fa-qrcode"></i>
+                                        <span>Scan QR Code</span>
+                                    </div>
+                                    <div class="upi-id">
+                                        <span class="label">Or Pay to:</span>
+                                        <span class="id">techstore@upi</span>
+                                        <button class="copy-btn" onclick="copyUPI()">Copy UPI ID</button>
+                                    </div>
+                                </div>
+                                <div class="upi-apps">
+                                    <span class="apps-label">Popular UPI Apps:</span>
+                                    <div class="app-icons">
+                                        <i class="fab fa-google-pay"></i>
+                                        <i class="fab fa-paypal"></i>
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span class="app-name">PhonePe</span>
+                                        <span class="app-name">Google Pay</span>
+                                        <span class="app-name">Paytm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cash on Delivery Option -->
+                    <div class="payment-option cod-option" data-method="cod">
+                        <div class="option-header">
+                            <div class="option-info">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>
+                                    <h3>Cash on Delivery</h3>
+                                    <p>Pay when your order is delivered to your doorstep</p>
+                                    <span class="cod-limit">Available for orders below ₹5,000</span>
+                                </div>
+                            </div>
+                            <input type="radio" name="payment-method" value="cod">
+                        </div>
+                        <div class="payment-details" id="cod-details" style="display: none;">
+                            <div class="cod-info">
+                                <div class="cod-notice">
+                                    <i class="fas fa-info-circle"></i>
+                                    <div>
+                                        <h4>Important</h4>
+                                        <p>Cash on Delivery is only available for orders under ₹5,000. For orders above this amount, please choose Online Payment or UPI Payment.</p>
+                                    </div>
+                                </div>
+                                <div class="cod-requirements">
+                                    <h4>Requirements:</h4>
+                                    <ul>
+                                        <li>Exact cash amount required</li>
+                                        <li>Valid ID proof may be required</li>
+                                        <li>Delivery available in select areas only</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Information Section -->
+                <div class="customer-info">
+                    <h2><i class="fas fa-user"></i> Customer Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customer-name">Full Name</label>
+                            <input type="text" id="customer-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-email">Email Address</label>
+                            <input type="email" id="customer-email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number</label>
+                            <input type="tel" id="customer-phone" placeholder="+91 9876543210">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-pincode">Pincode</label>
+                            <input type="text" id="customer-pincode" placeholder="123456">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Delivery Address</label>
+                        <textarea id="customer-address" placeholder="Enter your complete delivery address" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Place Order Section -->
+                <div class="order-actions">
+                    <div class="order-summary-mini">
+                        <span>Order Total:</span>
+                        <span class="total-amount" id="mini-total">₹0.00</span>
+                    </div>
+                    <button class="place-order-btn" id="place-order-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Place Order
+                    </button>
+                    <div class="order-note">
+                        By placing your order, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully! 🎉</h2>
+            <p>Thank you for placing this order with TECHSTORE. Your order has been received and is being processed.</p>
+            <div class="order-details">
+                <p><strong>Order Number:</strong> <span id="order-number">ORD-123456</span></p>
+                <p><strong>Expected Delivery:</strong> 3-5 business days</p>
+            </div>
+            <button class="success-btn" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+        <script src="script.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                updateCartUI();
+                loadCheckoutData();
+                setupPaymentOptions();
+                setupFormValidation();
+                setupPlaceOrder();
+            });
+
+            function setupPaymentOptions() {
+                const paymentOptions = document.querySelectorAll('.payment-option');
+                const codOption = document.querySelector('.cod-option');
+                const codDetails = document.getElementById('cod-details');
+                const onlineDetails = document.getElementById('online-details');
+                const upiDetails = document.getElementById('upi-details');
+
+                paymentOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove active class from all options
+                        paymentOptions.forEach(opt => {
+                            opt.classList.remove('active');
+                            const input = opt.querySelector('input[type="radio"]');
+                            if (input) input.checked = false;
+                        });
+                        
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                        const selectedInput = this.querySelector('input[type="radio"]');
+                        if (selectedInput) selectedInput.checked = true;
+                        
+                        // Show/hide payment details
+                        onlineDetails.style.display = 'none';
+                        upiDetails.style.display = 'none';
+                        codDetails.style.display = 'none';
+
+                        const method = this.getAttribute('data-method');
+                        if (method === 'online') {
+                            onlineDetails.style.display = 'block';
+                        } else if (method === 'upi') {
+                            upiDetails.style.display = 'block';
+                        } else if (method === 'cod') {
+                            codDetails.style.display = 'block';
+                        }
+                    });
+                });
+
+                // Set default selection
+                if (paymentOptions.length) {
+                    paymentOptions[0].classList.add('active');
+                    const defaultInput = paymentOptions[0].querySelector('input[type="radio"]');
+                    if (defaultInput) defaultInput.checked = true;
+                }
+            }
+
+            function loadCheckoutData() {
+                const storedCart = JSON.parse(localStorage.getItem('cart')) || [];
+                const normalizedCart = storedCart.map(item => ({
+                    name: item.name || '',
+                    price: Number(item.price) || 0,
+                    img: item.img || '',
+                    quantity: Math.max(0, Number(item.quantity) || 0)
+                })).filter(item => item.name && item.quantity > 0);
+
+                const itemsContainer = document.getElementById('checkout-items');
+                const cartCountEls = document.querySelectorAll('#cart-count');
+                const total = normalizedCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                const subtotalEl = document.getElementById('checkout-subtotal');
+                const totalEl = document.getElementById('checkout-total');
+                const miniTotalEl = document.getElementById('mini-total');
+                const shippingEl = document.getElementById('checkout-shipping');
+
+                cartCountEls.forEach(el => el.innerText = normalizedCart.reduce((sum, item) => sum + item.quantity, 0));
+
+                if (itemsContainer) {
+                    if (!normalizedCart.length) {
+                        itemsContainer.innerHTML = `
+                            <div class="cart-empty">
+                                <strong>Your cart is empty</strong>
+                                <p>Add products from the store to see them here.</p>
+                            </div>
+                        `;
+                    } else {
+                        itemsContainer.innerHTML = normalizedCart.map(item => `
+                            <div class="checkout-item">
+                                <img src="${item.img}" alt="${item.name}">
+                                <span class="item-name">${item.name} x${item.quantity}</span>
+                                <span class="item-price">₹${item.price * item.quantity}</span>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                if (subtotalEl) subtotalEl.innerText = `₹${total.toFixed(2)}`;
+                if (totalEl) totalEl.innerText = `₹${total.toFixed(2)}`;
+                if (miniTotalEl) miniTotalEl.innerText = `₹${total.toFixed(2)}`;
+                if (shippingEl) shippingEl.innerText = '₹0.00';
+            }
+
+            function setupFormValidation() {
+                const customerName = document.getElementById('customer-name');
+                const customerEmail = document.getElementById('customer-email');
+                const customerPhone = document.getElementById('customer-phone');
+                const customerPincode = document.getElementById('customer-pincode');
+                const customerAddress = document.getElementById('customer-address');
+
+                // Phone number validation - only allow numeric input
+                customerPhone.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+
+                // Pincode validation - only allow numeric input
+                customerPincode.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+
+                // Real-time validation feedback
+                [customerName, customerEmail, customerPhone, customerPincode, customerAddress].forEach(field => {
+                    field.addEventListener('blur', function() {
+                        validateField(this);
+                    });
+                    
+                    field.addEventListener('input', function() {
+                        // Clear error when user starts typing
+                        const errorSpan = this.parentElement.querySelector('.field-error');
+                        if (errorSpan) {
+                            errorSpan.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            function validateField(field) {
+                const parent = field.parentElement;
+                const errorSpan = parent.querySelector('.field-error') || document.createElement('span');
+                
+                if (!errorSpan.classList.contains('field-error')) {
+                    errorSpan.className = 'field-error';
+                    parent.appendChild(errorSpan);
+                }
+
+                let isValid = true;
+                let errorMessage = '';
+
+                if (field.value.trim() === '') {
+                    isValid = false;
+                    errorMessage = 'This field is required';
+                } else if (field.id === 'customer-email' && !isValidEmail(field.value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid email address';
+                } else if (field.id === 'customer-phone' && !isValidPhone(field.value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid phone number (10-15 digits)';
+                } else if (field.id === 'customer-pincode' && !isValidPincode(field.value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid pincode (4-6 digits)';
+                }
+
+                if (!isValid) {
+                    errorSpan.textContent = errorMessage;
+                    errorSpan.style.display = 'block';
+                    field.classList.add('error');
+                    return false;
+                } else {
+                    errorSpan.style.display = 'none';
+                    field.classList.remove('error');
+                    return true;
+                }
+            }
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function isValidPhone(phone) {
+                // Allow 10-15 digits
+                const phoneRegex = /^[0-9]{10,15}$/;
+                return phoneRegex.test(phone);
+            }
+
+            function isValidPincode(pincode) {
+                // Allow 4-6 digits
+                const pincodeRegex = /^[0-9]{4,6}$/;
+                return pincodeRegex.test(pincode);
+            }
+
+            function validateAllFields() {
+                const customerName = document.getElementById('customer-name');
+                const customerEmail = document.getElementById('customer-email');
+                const customerPhone = document.getElementById('customer-phone');
+                const customerPincode = document.getElementById('customer-pincode');
+                const customerAddress = document.getElementById('customer-address');
+
+                const fields = [customerName, customerEmail, customerPhone, customerPincode, customerAddress];
+                let allValid = true;
+
+                fields.forEach(field => {
+                    if (!validateField(field)) {
+                        allValid = false;
+                    }
+                });
+
+                return allValid;
+            }
+
+            function setupPlaceOrder() {
+                const placeOrderBtn = document.getElementById('place-order-btn');
+                
+                placeOrderBtn.addEventListener('click', function() {
+                    // Validate all customer details
+                    if (!validateAllFields()) {
+                        showToast('Please fill in all customer details correctly before placing your order.', 'error');
+                        return;
+                    }
+
+                    // Validate payment method selection
+                    const selectedPayment = document.querySelector('.payment-option.active');
+                    if (!selectedPayment) {
+                        showToast('Please select a payment method before placing your order.', 'error');
+                        return;
+                    }
+
+                    // Check COD limit
+                    const selectedMethod = selectedPayment.getAttribute('data-method');
+                    if (selectedMethod === 'cod' && !isCodAllowed()) {
+                        showToast('Cash on Delivery is only available for orders below ₹5,000.', 'error');
+                        return;
+                    }
+
+                    // Validate payment details based on method
+                    if (selectedMethod === 'online') {
+                        if (!validateOnlinePayment()) {
+                            showToast('Please fill in all payment details correctly.', 'error');
+                            return;
+                        }
+                    }
+
+                    // If all validations pass, proceed with order
+                    placeOrder();
+                });
+            }
+
+            function validateOnlinePayment() {
+                const cardNumber = document.getElementById('card-number').value.trim();
+                const cardName = document.getElementById('card-name').value.trim();
+                const expiryDate = document.getElementById('expiry-date').value.trim();
+                const cvv = document.getElementById('cvv').value.trim();
+
+                if (!cardNumber || !cardName || !expiryDate || !cvv) {
+                    return false;
+                }
+
+                // Basic validation for card number (16 digits)
+                if (!/^[0-9]{16}$/.test(cardNumber.replace(/\s/g, ''))) {
+                    return false;
+                }
+
+                // Basic validation for expiry date (MM/YY format)
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+                    return false;
+                }
+
+                // Basic validation for CVV (3-4 digits)
+                if (!/^[0-9]{3,4}$/.test(cvv)) {
+                    return false;
+                }
+
+                return true;
+            }
+
+            function isCodAllowed() {
+                const total = getCartTotal();
+                return total < 5000;
+            }
+
+            function getCartTotal() {
+                // Get total from checkout display
+                const totalElement = document.getElementById('checkout-total');
+                if (totalElement) {
+                    const totalText = totalElement.textContent.replace(/[^\d.]/g, '');
+                    return parseFloat(totalText) || 0;
+                }
+                return 0;
+            }
+
+            function placeOrder() {
+                // Collect order data
+                const orderData = {
+                    customer: {
+                        name: document.getElementById('customer-name').value.trim(),
+                        email: document.getElementById('customer-email').value.trim(),
+                        phone: document.getElementById('customer-phone').value.trim(),
+                        pincode: document.getElementById('customer-pincode').value.trim(),
+                        address: document.getElementById('customer-address').value.trim()
+                    },
+                    payment: {
+                        method: document.querySelector('.payment-option.active').getAttribute('data-method'),
+                        details: getPaymentDetails()
+                    },
+                    items: getCartItems(),
+                    total: getCartTotal()
+                };
+
+                // Simulate order placement
+                showSuccessModal();
+                
+                // Clear cart after successful order
+                clearCart();
+            }
+
+            function getPaymentDetails() {
+                const selectedMethod = document.querySelector('.payment-option.active').getAttribute('data-method');
+                
+                if (selectedMethod === 'online') {
+                    return {
+                        cardNumber: document.getElementById('card-number').value.trim(),
+                        cardName: document.getElementById('card-name').value.trim(),
+                        expiryDate: document.getElementById('expiry-date').value.trim(),
+                        cvv: document.getElementById('cvv').value.trim()
+                    };
+                }
+                
+                return {};
+            }
+
+            function getCartItems() {
+                // This would normally come from the cart data
+                // For now, return empty array as cart functionality is in script.js
+                return [];
+            }
+
+            function showSuccessModal() {
+                const modal = document.getElementById('success-modal');
+                const orderNumber = 'ORD-' + Math.floor(Math.random() * 1000000);
+                document.getElementById('order-number').textContent = orderNumber;
+                modal.style.display = 'block';
+            }
+
+            function closeSuccessModal() {
+                const modal = document.getElementById('success-modal');
+                modal.style.display = 'none';
+                window.location.href = 'index.html';
+            }
+
+            function showToast(message, type = 'success') {
+                // Create toast element if it doesn't exist
+                let toast = document.getElementById('checkout-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'checkout-toast';
+                    toast.className = 'toast';
+                    document.body.appendChild(toast);
+                }
+
+                toast.textContent = message;
+                toast.className = 'toast show ' + type;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            function copyUPI() {
+                navigator.clipboard.writeText('techstore@upi').then(function() {
+                    showToast('UPI ID copied to clipboard!', 'success');
+                });
+            }
+        </script>
+</body>
+</html>

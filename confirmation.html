@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Order Confirmation - TECHSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="checkout-page confirmation-page">
+        <div class="container">
+            <div id="confirmation-view" class="page-grid">
+                <section class="page-panel">
+                    <h1>Confirm Your Order</h1>
+                    <p class="section-note">Review your details, payment method, and cart items before placing the order.</p>
+                    <div class="summary-card">
+                        <h3>Your Details</h3>
+                        <div id="customer-details"></div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Payment Method</h3>
+                        <div id="payment-details"></div>
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="secondary-btn" onclick="window.location.href='payment.html'">Back</button>
+                        <button type="button" class="checkout-btn" onclick="placeOrder()">Place Order</button>
+                    </div>
+                </section>
+                <aside class="summary-panel">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div id="confirmation-items"></div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong id="confirmation-total">₹0</strong>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <div id="success-view" class="success-card confirmation-success" style="display:none;">
+                <div class="success-icon"><i class="fas fa-check"></i></div>
+                <h2>Thank you for placing your order!</h2>
+                <p>Your order has been successfully placed.</p>
+                <div class="badge-card">
+                    <div class="badge-icon">🏅</div>
+                    <div>
+                        <strong>Badge Awarded</strong>
+                        <p>You earned a shopping badge!</p>
+                    </div>
+                </div>
+                <div class="button-row confirmation-buttons">
+                    <button type="button" class="secondary-btn" onclick="window.location.href='cart.html'">Return to Cart</button>
+                    <button type="button" class="checkout-btn" onclick="window.location.href='index.html'">Go to Home</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const details = JSON.parse(localStorage.getItem('checkoutDetails')) || null;
+        const payment = JSON.parse(localStorage.getItem('checkoutPayment')) || null;
+
+        function updateCartCount() {
+            document.querySelectorAll('#cart-count').forEach(el => {
+                el.innerText = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+            });
+        }
+
+        function renderCustomerDetails() {
+            const detailsContainer = document.getElementById('customer-details');
+            if (!detailsContainer || !details) return;
+            detailsContainer.innerHTML = `
+                <div class="summary-row"><span>Name</span><strong>${details.name}</strong></div>
+                <div class="summary-row"><span>Phone</span><strong>${details.phone}</strong></div>
+                <div class="summary-row"><span>Address</span><strong>${details.address}</strong></div>
+                <div class="summary-row"><span>Pincode</span><strong>${details.pincode}</strong></div>
+            `;
+        }
+
+        function renderPaymentDetails() {
+            const paymentContainer = document.getElementById('payment-details');
+            if (!paymentContainer || !payment) return;
+            let methodText = payment.method;
+            if (payment.method === 'Card' && payment.type) {
+                methodText = `Card (${payment.type})`;
+            }
+            if (payment.method === 'UPI' && payment.upi) {
+                methodText = `UPI (${payment.upi})`;
+            }
+            paymentContainer.innerHTML = `<div class="summary-row"><span>Method</span><strong>${methodText}</strong></div>`;
+        }
+
+        function renderConfirmationItems() {
+            const itemsContainer = document.getElementById('confirmation-items');
+            const totalLabel = document.getElementById('confirmation-total');
+            const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+            if (!itemsContainer) return;
+            if (!cart.length) {
+                itemsContainer.innerHTML = '<div class="cart-empty"><strong>No items in cart.</strong><p>Please return to cart and add items.</p></div>';
+            } else {
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="summary-row">
+                        <span>${item.name} x${item.quantity}</span>
+                        <strong>₹${item.price * item.quantity}</strong>
+                    </div>
+                `).join('');
+            }
+            if (totalLabel) totalLabel.innerText = `₹${total}`;
+        }
+
+        function placeOrder() {
+            localStorage.removeItem('cart');
+            localStorage.removeItem('checkoutDetails');
+            localStorage.removeItem('checkoutPayment');
+            document.getElementById('confirmation-view').style.display = 'none';
+            document.getElementById('success-view').style.display = 'block';
+            document.querySelectorAll('#cart-count').forEach(el => el.innerText = '0');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!cart.length) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            if (!details || !details.name) {
+                window.location.href = 'checkout-details.html';
+                return;
+            }
+            if (!payment || !payment.method) {
+                window.location.href = 'payment.html';
+                return;
+            }
+            updateCartCount();
+            renderCustomerDetails();
+            renderPaymentDetails();
+            renderConfirmationItems();
+        });
+    </script>
+</body>
+</html>

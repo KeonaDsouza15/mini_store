@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Checkout Details - TECHSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <div class="page-grid">
+                <section class="page-panel">
+                    <h1>Checkout Details</h1>
+                    <p class="section-note">Please enter your delivery information to continue with your order.</p>
+                    <form id="details-form" class="checkout-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" placeholder="Enter your delivery address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" placeholder="Enter your pincode" autocomplete="postal-code">
+                        </div>
+                        <div id="details-error" class="form-error"></div>
+                        <div class="button-row">
+                            <button type="button" class="secondary-btn back-to-cart-btn" onclick="window.location.href='cart.html'">Back to Cart</button>
+                            <button type="submit" class="checkout-btn">Next</button>
+                        </div>
+                    </form>
+                </section>
+                <aside class="summary-panel">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div id="summary-items"></div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong id="summary-total">₹0</strong>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const savedDetails = JSON.parse(localStorage.getItem('checkoutDetails')) || {};
+
+        function updateCartCount() {
+            document.querySelectorAll('#cart-count').forEach(el => {
+                el.innerText = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+            });
+        }
+
+        function renderSummary() {
+            const summaryItems = document.getElementById('summary-items');
+            const summaryTotal = document.getElementById('summary-total');
+            const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+            if (!cart.length) {
+                summaryItems.innerHTML = '<div class="cart-empty"><strong>Your cart is empty.</strong><p>Add items from the store to continue.</p></div>';
+                document.querySelector('.checkout-btn').disabled = true;
+            } else {
+                summaryItems.innerHTML = cart.map(item => `
+                    <div class="summary-row">
+                        <span>${item.name} x${item.quantity}</span>
+                        <strong>₹${item.price * item.quantity}</strong>
+                    </div>
+                `).join('');
+            }
+            if (summaryTotal) summaryTotal.innerText = `₹${total}`;
+        }
+
+        function restoreForm() {
+            document.getElementById('name').value = savedDetails.name || '';
+            document.getElementById('phone').value = savedDetails.phone || '';
+            document.getElementById('address').value = savedDetails.address || '';
+            document.getElementById('pincode').value = savedDetails.pincode || '';
+        }
+
+        function showError(message) {
+            const error = document.getElementById('details-error');
+            if (error) error.innerText = message;
+        }
+
+        function validateDetails(name, phone, address, pincode) {
+            if (!name || !phone || !address || !pincode) {
+                showError('All fields are required.');
+                return false;
+            }
+            if (!/^[0-9]{4,6}$/.test(pincode.trim())) {
+                showError('Enter a valid 4-6 digit pincode.');
+                return false;
+            }
+            if (!/^[0-9]{10,15}$/.test(phone.replace(/\D/g, '')) ) {
+                showError('Enter a valid phone number with at least 10 digits.');
+                return false;
+            }
+            return true;
+        }
+
+        function saveDetails(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const pincode = document.getElementById('pincode').value.trim();
+
+            if (!validateDetails(name, phone, address, pincode)) {
+                return;
+            }
+
+            localStorage.setItem('checkoutDetails', JSON.stringify({ name, phone, address, pincode }));
+            window.location.href = 'payment.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!cart.length) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            updateCartCount();
+            renderSummary();
+            restoreForm();
+            document.getElementById('details-form').addEventListener('submit', saveDetails);
+        });
+    </script>
+</body>
+</html>

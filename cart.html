@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Cart - TECHSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TECH<span>STORE</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <button class="cart-trigger" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-bag"></i> Cart <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="cart-page">
+        <h1>Your Cart</h1>
+        <div class="cart-checkout-container">
+            <div class="cart-section">
+                <h2>Order Summary</h2>
+                <div id="cart-items-container" class="cart-items">
+                    <!-- Items will be loaded here -->
+                </div>
+                <div class="cart-summary">
+                    <div class="total-line">
+                        <span>Cart Total</span>
+                        <span id="cart-total-display">₹0</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button type="button" class="secondary-btn" onclick="window.location.href='index.html'">Back to Home</button>
+                        <button type="button" class="secondary-btn clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+                        <button type="button" id="checkout-next-btn" class="checkout-btn" onclick="goToCheckoutDetails()">Next</button>
+                    </div>
+                    <div id="cod-warning" class="cart-note"></div>
+                </div>
+            </div>
+            <aside class="checkout-section">
+                <div class="checkout-preview">
+                    <div class="preview-header">
+                        <span class="pill">Secure</span>
+                        <h2>Checkout Preview</h2>
+                        <p>Confirm your order and complete payment on the next page.</p>
+                    </div>
+                    <div class="order-overview">
+                        <div class="order-meta"><span>Items</span><strong id="cart-item-count">0</strong></div>
+                        <div class="order-meta"><span>Delivery</span><strong>2–4 days</strong></div>
+                        <div class="order-meta"><span>Support</span><strong>24/7</strong></div>
+                    </div>
+                    <div class="preview-summary">
+                        <h3>Order details</h3>
+                        <div id="checkout-cart-items"></div>
+                        <div class="summary-total">
+                            <strong>Total: <span id="checkout-total">₹0</span></strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="toast" class="toast">
+        <div class="toast-body">
+            <div class="toast-icon">✓</div>
+            <div class="toast-text">
+                <strong>Added to Cart!</strong>
+                <span id="toast-product-name">Product added.</span>
+            </div>
+        </div>
+        <div class="toast-actions">
+            <button class="toast-button" onclick="hideToast()">Continue Shopping</button>
+            <button class="toast-button toast-primary" onclick="window.location.href='cart.html'">View Cart</button>
+        </div>
+    </div>
+    <div id="cart-notification" class="cart-notification"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartUI();
+            initCartPageButtons();
+        });
+    </script>
+</body>
+</html>
